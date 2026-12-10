@@ -1,0 +1,186 @@
+<!DOCTYPEhtml>
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Energy Vision – Sites Airtel Tchad</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#008a4b">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Energy Vision">
+<link id="app-icon" rel="icon" type="image/svg+xml">
+<link id="apple-icon" rel="apple-touch-icon">
+<link id="manifest-link" rel="manifest">
+
+<style>
+:root{
+  --bg:#f4f7f5;--card:#ffffff;--tx:#16211b;--mu:#5c6b63;--bd:#dce5df;
+  --ac:#008a4b;--ac-dark:#006837;--ac2:#ffffff;--badge:#e6f4ed;
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#111714;--card:#19221d;--tx:#eef3f0;--mu:#94a39b;--bd:#2a3830;
+    --ac:#19b86e;--ac-dark:#128c53;--ac2:#0d1410;--badge:#163023
+  }
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:640px;margin:0 auto;padding:16px}
+
+/* En-tête Energy Vision */
+.header{display:flex;align-items:center;gap:12px;margin-bottom:14px;background:var(--card);padding:12px 14px;border-radius:14px;border:1px solid var(--bd)}
+.logo-box{width:46px;height:46px;flex-shrink:0;border-radius:11px;background:linear-gradient(135deg,#008a4b,#005a87);display:flex;align-items:center;justify-content:center;box-shadow:0 2px 6px rgba(0,138,75,0.25)}
+.brand-title{font-size:1.15rem;font-weight:700;margin:0;line-height:1.2}
+.brand-sub{color:var(--mu);font-size:.82rem;margin:2px 0 0}
+
+/* Bannière installation mobile */
+#install-banner{display:none;background:var(--badge);border:1px solid var(--ac);border-radius:12px;padding:10px 14px;margin-bottom:12px;align-items:center;justify-content:space-between;gap:10px}
+#install-banner span{font-size:.88rem;font-weight:500}
+
+input,textarea{width:100%;padding:11px 12px;border:1px solid var(--bd);border-radius:10px;background:var(--card);color:var(--tx);font:inherit}
+input:focus,textarea:focus{outline:none;border-color:var(--ac)}
+.item{display:block;background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:12px 14px;margin:10px 0;text-decoration:none;color:inherit;transition:transform .1s}
+.item:active{border-color:var(--ac);transform:scale(0.99)}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.nm{font-weight:600;font-size:1rem}
+.ad{color:var(--mu);font-size:.88rem;margin-top:2px}
+.gps{font-family:ui-monospace,Menlo,monospace;font-size:.8rem;color:var(--mu);margin-top:4px}
+.go{background:var(--ac);color:var(--ac2);border-radius:8px;padding:7px 11px;font-size:.82rem;font-weight:600;white-space:nowrap;display:inline-block}
+button{font:inherit;border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:10px;padding:9px 14px;cursor:pointer}
+button.p{background:var(--ac);color:var(--ac2);border-color:var(--ac);font-weight:600}
+button.sm{padding:6px 12px;font-size:.85rem}
+.del{padding:3px 8px;font-size:.78rem;color:var(--mu);margin-top:6px}
+details{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:11px 14px;margin:12px 0}
+summary{cursor:pointer;font-weight:600}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}
+.note{font-size:.8rem;color:var(--mu);margin-top:6px}
+#cnt{color:var(--mu);font-size:.85rem;margin:10px 0 4px;font-weight:500}
+</style>
+</head>
+<body>
+<main>
+
+<div class="header">
+  <div class="logo-box" aria-hidden="true">
+    <!-- Logo vectoriel Energy Vision -->
+    <svg width="30" height="30" viewBox="0 0 64 64" fill="none" xmlns="http://w3.org">
+      <circle cx="32" cy="32" r="26" stroke="#ffffff" stroke-width="3.5" stroke-opacity="0.35"/>
+      <path d="M35 12L19 35H31L28 52L45 28H33L35 12Z" fill="#ffffff"/>
+      <path d="M14 44C19 50 25 53 32 53C42 53 50 46 52 37" stroke="#7ef5b8" stroke-width="3.5" stroke-linecap="round"/>
+    </svg>
+  </div>
+  <div>
+    <h1 class="brand-title">Energy Vision – Tchad</h1>
+    <p class="brand-sub">Répertoire des sites Airtel • Itinéraires GPS</p>
+  </div>
+</div>
+
+<div id="install-banner">
+  <span>📲 Installer l'application sur ce téléphone</span>
+  <button class="p sm" id="btn-install">Installer</button>
+</div>
+
+<input id="q" type="search" placeholder="Rechercher un site (nom, ville, quartier)…" autocomplete="off">
+<p id="cnt"></p>
+<div id="list"></div>
+
+<details>
+<summary>＋ Ajouter un site</summary>
+<input id="n" placeholder="Code / Nom du site (ex. ND-001)" style="margin-top:8px">
+<input id="a" placeholder="Adresse / quartier / ville" style="margin-top:8px">
+<div class="g2"><input id="la" placeholder="Latitude (ex. 12.1348)" inputmode="decimal"><input id="lo" placeholder="Longitude (ex. 15.0557)" inputmode="decimal"></div>
+<button class="p" id="add">Ajouter le site</button>
+<p class="note" id="msg"></p>
+</details>
+
+<details>
+<summary>⇪ Importer / Exporter (CSV)</summary>
+<p class="note">Format : <b>nom;adresse;latitude;longitude</b> (une ligne par site)</p>
+<textarea id="csv" rows="5" placeholder="ND-010;Quartier Moursal, N’Djamena;12.1100;15.0600"></textarea>
+<div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap">
+  <button class="p" id="imp">Importer</button>
+  <button id="exp">Exporter CSV</button>
+  <button id="rst">Réinitialiser</button>
+</div>
+<p class="note" id="msg-csv"></p>
+</details>
+
+<p class="note">⚠️ Les 5 sites affichés par défaut sont des <b>exemples approximatifs</b>. Importez vos coordonnées réelles via le menu CSV ci-dessus.</p>
+</main>
+
+<script>
+// 1. Génération dynamique de l'icône et du Manifest PWA pour installation mobile
+(function setupPWA(){
+  var svgIcon = '<svg xmlns="http://w3.org" viewBox="0 0 512 512">' +
+    '<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#008a4b"/><stop offset="100%" stop-color="#005a87"/></linearGradient></defs>' +
+    '<rect width="512" height="512" rx="112" fill="url(#g)"/>' +
+    '<circle cx="256" cy="256" r="190" fill="none" stroke="#ffffff" stroke-width="22" stroke-opacity="0.3"/>' +
+    '<path d="M280 96L152 280H248L224 416L360 224H264L280 96Z" fill="#ffffff"/>' +
+    '<path d="M112 352C152 400 200 424 256 424C336 424 400 368 416 296" fill="none" stroke="#7ef5b8" stroke-width="24" stroke-linecap="round"/>' +
+    '</svg>';
+  var iconUrl = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svgIcon);
+  document.getElementById("app-icon").href = iconUrl;
+  document.getElementById("apple-icon").href = iconUrl;
+
+  var manifest = {
+    name: "Energy Vision – Sites Airtel Tchad",
+    short_name: "Energy Vision",
+    description: "Répertoire des sites télécom Airtel Tchad et itinéraires GPS",
+    start_url: ".",
+    display: "standalone",
+    background_color: "#f4f7f5",
+    theme_color: "#008a4b",
+    icons: [{ src: iconUrl, sizes: "512x512", type: "image/svg+xml", purpose: "any maskable" }]
+  };
+  var blob = new Blob([JSON.stringify(manifest)], {type: "application/manifest+json"});
+  document.getElementById("manifest-link").href = URL.createObjectURL(blob);
+
+  var deferredPrompt;
+  var banner = document.getElementById("install-banner");
+  window.addEventListener("beforeinstallprompt", function(e){
+    e.preventDefault();
+    deferredPrompt = e;
+    banner.style.display = "flex";
+  });
+  document.getElementById("btn-install").onclick = function(){
+    if(!deferredPrompt) return;
+    deferredPrompt.prompt();
+    deferredPrompt.userChoice.then(function(){ deferredPrompt = null; banner.style.display = "none"; });
+  };
+})();
+
+// 2. Logique de gestion des sites
+var KEY="ev-airtel-tchad-v1";
+var DEMO=[
+  {n:"EXEMPLE-NDJ",a:"N’Djamena – centre",la:12.1348,lo:15.0557},
+  {n:"EXEMPLE-MDG",a:"Moundou – centre",la:8.5667,lo:16.0833},
+  {n:"EXEMPLE-SRH",a:"Sarh – centre",la:9.1429,lo:18.3923},
+  {n:"EXEMPLE-ABC",a:"Abéché – centre",la:13.8292,lo:20.8324},
+  {n:"EXEMPLE-DOB",a:"Doba – centre",la:8.65,lo:16.85}
+];
+var sites=load();
+function load(){try{var s=localStorage.getItem(KEY);if(s){var p=JSON.parse(s);if(Array.isArray(p))return p}}catch(e){}return DEMO.slice()}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(sites))}catch(e){}}
+function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function url(s){return "https://google.com"+s.la+","+s.lo+"&travelmode=driving"}
+
+function render(){
+  var q=document.getElementById("q").value.toLowerCase().trim();
+  var out=sites.map(function(s,i){return{s:s,i:i}}).filter(function(x){return !q||(x.s.n+" "+x.s.a).toLowerCase().indexOf(q)>-1});
+  document.getElementById("cnt").textContent=out.length+" site"+(out.length>1?"s":"")+" affiché"+(out.length>1?"s":"");
+  document.getElementById("list").innerHTML=out.map(function(x){var s=x.s;
+    return '<a class="item" href="'+url(s)+'" target="_blank" rel="noopener"><div class="row"><div><div class="nm">'+esc(s.n)+'</div><div class="ad">'+esc(s.a)+'</div><div class="gps">'+Number(s.la).toFixed(5)+', '+Number(s.lo).toFixed(5)+'</div></div><div style="text-align:right"><span class="go">Itinéraire ➜</span><br><button class="del" data-i="'+x.i+'">Suppr.</button></div></div></a>'}).join("");
+}
+
+document.getElementById("list").addEventListener("click",function(e){
+  var b=e.target.closest(".del");if(!b)return;e.preventDefault();e.stopPropagation();
+  if(b.dataset.c!=="1"){b.dataset.c="1";b.textContent="Confirmer ?";return}
+  sites.splice(+b.dataset.i,1);save();render()
+});
+
+function ok(la,lo){return isFinite(la)&&isFinite(lo)&&Math.abs(la)<=90&&Math.abs(lo)<=180}
+function num(v){return parseFloat(String(v).replace(",",".").trim())}
