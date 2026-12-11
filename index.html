@@ -13,7 +13,6 @@
 <link id="app-icon" rel="icon" type="image/svg+xml">
 <link id="apple-icon" rel="apple-touch-icon">
 <link id="manifest-link" rel="manifest">
-
 <style>
 :root{
   --bg:#f4f7f5;--card:#ffffff;--tx:#16211b;--mu:#5c6b63;--bd:#dce5df;
@@ -30,17 +29,12 @@ html{scroll-padding-top:env(safe-area-inset-top,0px)}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif}
 main{max-width:640px;margin:0 auto;padding:16px}
-
-/* En-tête Energy Vision */
 .header{display:flex;align-items:center;gap:12px;margin-bottom:14px;background:var(--card);padding:12px 14px;border-radius:14px;border:1px solid var(--bd)}
 .logo-box{width:46px;height:46px;flex-shrink:0;border-radius:11px;background:linear-gradient(135deg,#008a4b,#005a87);display:flex;align-items:center;justify-content:center;box-shadow:0 2px 6px rgba(0,138,75,0.25)}
 .brand-title{font-size:1.15rem;font-weight:700;margin:0;line-height:1.2}
 .brand-sub{color:var(--mu);font-size:.82rem;margin:2px 0 0}
-
-/* Bannière installation mobile */
 #install-banner{display:none;background:var(--badge);border:1px solid var(--ac);border-radius:12px;padding:10px 14px;margin-bottom:12px;align-items:center;justify-content:space-between;gap:10px}
 #install-banner span{font-size:.88rem;font-weight:500}
-
 input,textarea{width:100%;padding:11px 12px;border:1px solid var(--bd);border-radius:10px;background:var(--card);color:var(--tx);font:inherit}
 input:focus,textarea:focus{outline:none;border-color:var(--ac)}
 .item{display:block;background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:12px 14px;margin:10px 0;text-decoration:none;color:inherit;transition:transform .1s}
@@ -63,10 +57,8 @@ summary{cursor:pointer;font-weight:600}
 </head>
 <body>
 <main>
-
 <div class="header">
   <div class="logo-box" aria-hidden="true">
-    <!-- Logo vectoriel Energy Vision -->
     <svg width="30" height="30" viewBox="0 0 64 64" fill="none" xmlns="http://w3.org">
       <circle cx="32" cy="32" r="26" stroke="#ffffff" stroke-width="3.5" stroke-opacity="0.35"/>
       <path d="M35 12L19 35H31L28 52L45 28H33L35 12Z" fill="#ffffff"/>
@@ -113,7 +105,6 @@ summary{cursor:pointer;font-weight:600}
 </main>
 
 <script>
-// 1. Génération dynamique de l'icône et du Manifest PWA pour installation mobile
 (function setupPWA(){
   var svgIcon = '<svg xmlns="http://w3.org" viewBox="0 0 512 512">' +
     '<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#008a4b"/><stop offset="100%" stop-color="#005a87"/></linearGradient></defs>' +
@@ -153,7 +144,6 @@ summary{cursor:pointer;font-weight:600}
   };
 })();
 
-// 2. Logique de gestion des sites
 var KEY="ev-airtel-tchad-v1";
 var DEMO=[
   {n:"EXEMPLE-NDJ",a:"N’Djamena – centre",la:12.1348,lo:15.0557},
@@ -184,3 +174,5 @@ document.getElementById("list").addEventListener("click",function(e){
 
 function ok(la,lo){return isFinite(la)&&isFinite(lo)&&Math.abs(la)<=90&&Math.abs(lo)<=180}
 function num(v){return parseFloat(String(v).replace(",",".").trim())}
+
+document.getElementById("add").onclick=function(){
